@@ -5,6 +5,13 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.4.0] - 2026-12-02
+
+### Added & Re-Architected (`SOVEREIGN-CHANGELOG-E2E-01`)
+- **`[Telemetry / TUI]` Unified `sovereign-telemetry` SST & Terminal Escape Guard**:
+  - Wired unified `sovereign-telemetry` SST engine into Argus fleet radar and removed `EnableMouseCapture` / flushed `DisableMouseCapture` on restore to prevent SGR escape leakage.
+  - Published static Musl `x86_64` binary dual-signed under `4E428019A109578B`.
+
 ## [0.3.0] - 2026-11-26
 
 ### Added & Re-Architected (`SOVEREIGN-CHANGELOG-E2E-01`)
