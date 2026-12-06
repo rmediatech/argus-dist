@@ -109,7 +109,7 @@ We permanently reject superficial mocks. `argus` is tempered across a **Tri-Dime
 
 ```bash
 # Verify cryptographic release provenance
-$ aletheia scan /path/to/argus
+$ gpg --verify SHA256SUMS.asc SHA256SUMS && sha256sum -c SHA256SUMS --ignore-missing
 
 # Verify detached OpenPGP signature
 $ gpg --verify argus.asc argus
