@@ -51,5 +51,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Ghost Mode**: Real-time IP address redaction (<kbd>g</kbd>) for secure public screencasts and operator demonstrations.
 - **Demo Adversarial Stream**: Cyclic threat event generator (<kbd>d</kbd>) for realistic offline HUD exercising.
 - **Native Discovery Engine**: CLI command (`argus discover`) to auto-detect running local sovereign daemons.
-- **Adversarial Self-Attack Test Battery (`POC TDD+++++`)**: 9 comprehensive test suites validating terminal panic recovery, ring-buffer allocation limits, viewport boundary resilience, formula injection defense, and blackhole probe timeouts.
+- **Adversarial Self-Attack Test Battery (`Adversarial Self-Attack Battery`)**: 9 comprehensive test suites validating terminal panic recovery, ring-buffer allocation limits, viewport boundary resilience, formula injection defense, and blackhole probe timeouts.
 - **Cryptographic Provenance (`SOVEREIGN-SIGN-01`)**: Full release signing manifest (`SHA256SUMS.asc`) using the sovereign release key.
