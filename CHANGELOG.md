@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added & Re-Architected (`SOVEREIGN-CHANGELOG-E2E-01`)
 - **`[Telemetry / TUI]` Unified `sovereign-telemetry` SST & Terminal Escape Guard**:
   - Wired unified `sovereign-telemetry` SST engine into Argus fleet radar and removed `EnableMouseCapture` / flushed `DisableMouseCapture` on restore to prevent SGR escape leakage.
-  - Published static Musl `x86_64` binary dual-signed under `4E428019A109578B`.
+  - Published static Linux `x86_64` binary dual-signed under `4E428019A109578B`.
 
 ## [0.3.0] - 2026-11-26
 
@@ -23,7 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **`[Hardware/Kernel]` & `[State/SST]` Zero-Dependency Somatic Hardware Pressure, Thermal & AI/LLM Process Radar (`src/collectors/somatic.rs`, `argus somatic`)**:
   - **Root Cause Dissection**: Prior `argus` releases monitored network TCP latency and Smart TV ADB playhead telemetry, but lacked visibility into local Linux kernel resource stalls (PSI) and autonomous AI/LLM inference/agent workloads (`ollama`, `llama-server`, `vllm`, `antigravity`/`agy`, `claude`, `codex`) competing with sovereign defense daemons for CPU, RAM, and I/O bandwidth.
   - **Architectural & Mathematical Resolution**:
-    1. Engineered `argus::collectors::somatic` in pure Rust directly atop `/proc/pressure/{cpu,memory,io}`, `/proc/meminfo`, `/proc/loadavg`, `/sys/class/thermal/thermal_zone*/temp`, and `/proc/[pid]/{comm,cmdline,status}` with zero external `sysinfo` or `libc` dependencies.
+    1. Engineered `argus::collectors::somatic` in memory-safe native code directly atop `/proc/pressure/{cpu,memory,io}`, `/proc/meminfo`, `/proc/loadavg`, `/sys/class/thermal/thermal_zone*/temp`, and `/proc/[pid]/{comm,cmdline,status}` with zero external `sysinfo` or `libc` dependencies.
     2. Implemented `parse_psi_content` extracting `some` and `full` 10s/60s/300s stall averages and cumulative stall microseconds, with `SystemPressure::is_throttling()` flagging contention at `cpu >= 15%`, `mem_some >= 10%`, or `mem_full >= 2%`.
     3. Implemented `classify_process_workload` categorizing processes into `WorkloadClass::AiInference`, `WorkloadClass::AiAgent`, `WorkloadClass::SovereignDaemon`, and `WorkloadClass::Standard`, ranked by resident memory (`VmRSS`) and thread count.
     4. Hardened `/proc/[pid]/cmdline` ingestion via `sanitize_proc_text` (`MAX_PROC_SCAN_PIDS = 4096`, `MAX_CMDLINE_LEN = 240`), stripping raw ANSI CSI/OSC escape sequences and neutralizing spreadsheet formula injection payloads (`'=`).
